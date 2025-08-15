@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Evet, Hayırlı Sorular</title>
+  <style>
+    :root {
+      --bg1: #000; /* Siyah */
+      --bg2: #fff; /* Beyaz */
+      --card: #ffffffcc;
+      --text: #222;
+      --accent: #000;
+      --muted: #666;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--text);
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      background-attachment: fixed;
+    }
+
+    .app {
+      position: relative;
+      width: 100%;
+      max-width: 760px;
+      z-index: 1;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 10px 40px #00000022;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 28px;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .question-box {
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin: 8px 0 14px;
+      border: 1px solid #e5e7eb;
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 18px;
+      line-height: 1.45;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+
+    button.primary:active {
+      transform: translateY(1px);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <div class="card">
+      <h1>💖 Hoş Geldiniz Sude Hanım</h1>
+      <p class="subtitle">Rastgele sorular — hafif tanışma aşamasına uygun 💌</p>
+      <div class="question-box" id="question">Hadi Bakalım Sudecim Başla “Yeni Soru”ya bas NOT: Cevapları Çalıştığın İçin Önünde Bi Kağıt Vardır Ona yazılıp bana atılcak !!! ✨</div>
+      <button class="primary" id="nextBtn">Yeni Soru ▶</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      "Sence ilk buluşmamız nasıl Geçti?",
+      "En çok hoşlandığın şeylerden biri nedir?",
+      "Boş bir gün olsa birlikte ne yapalım isterdin?",
+      "En sevdiğin tatlı hangisi?",
+      "Sence en çekici huyum ne?",
+      "Hangi film türlerini seversin?",
+      "Beni en çok hangi konuda tanımak isterdin?",
+      "Bir tatil planlasak nereye gitmek isterdin?",
+      "Favori renklerin neler?",
+      "En çok hangi müzikleri dinlersin?",
+      "Hayalindeki ilk buluşma nasıl olurdu?",
+      "En komik anını anlatabilir misin?",
+      "Çocukken en sevdiğin oyun neydi?",
+      "Sence arkadaşlık mı, romantik ilişkiler mi daha önemli?",
+      "Küçük sürprizlerden hoşlanır mısın?",
+      "En çok hangi tatili seversin?",
+      "Hangi aktivitelerden hoşlanırsın?",
+      "Seni güldüren şeyler neler?",
+      "Hayatında yapmak istediğin bir şey var mı?",
+      "En çok hangi mevsimi seversin?"
+    ];
+
+    const poem = `
+    Sorularımız bitti, şimdi sana bir şiir:
+
+    Seninle geçen her an bir masal,
+    Kalbim seninle çarpar, her zaman.
+    Gözlerin yıldız, gülüşün güneş,
+    Sen yanımdayken eksik hiçbir şey hissetmem.
+    Aşkımız rüzgar gibi özgür,
+    Her anın tadı unutulmaz, büyüleyici, özel.
+    `;
+
+    const qBox = document.getElementById('question');
+    const nextBtn = document.getElementById('nextBtn');
+    let index = 0;
+
+    nextBtn.addEventListener('click', () => {
+      if (index < questions.length) {
+        qBox.textContent = questions[index];
+        index++;
+      } else {
+        qBox.textContent = poem;
+      }
+    });
+  </script>
+</body>
+</html>
